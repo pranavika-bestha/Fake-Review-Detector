@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fake Review Detector & Contact</title>
+<style>
+    /* Reset some default styling */
+    * {
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+        color: #333;
+        padding: 40px 20px;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    .container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 720px;
+        padding: 30px 40px 40px 40px;
+    }
+    h1, h2 {
+        color: #004080;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+    a {
+        color: #2e77ff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+    a:hover {
+        color: #0051cc;
+        text-decoration: underline;
+    }
+    .nav-links {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .nav-links a {
+        margin: 0 18px;
+        font-size: 1.1rem;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: #e6f0ff;
+        box-shadow: 0 4px 8px rgba(46, 119, 255, 0.25);
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nav-links a:hover {
+        background: #2e77ff;
+        color: white;
+        box-shadow: 0 6px 15px rgba(46, 119, 255, 0.6);
+    }
+    form {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    label {
+        font-weight: 600;
+        color: #004080;
+    }
+    input[type=text], textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #cbd6e5;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.3s ease;
+        resize: vertical;
+    }
+    input[type=text]:focus, textarea:focus {
+        border-color: #2e77ff;
+        outline: none;
+        box-shadow: 0 0 8px rgba(46, 119, 255, 0.3);
+    }
+    input[type=submit], button {
+        background-color: #2e77ff;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 700;
+        padding: 14px 0;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 8px 15px rgba(46, 119, 255, 0.4);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    input[type=submit]:hover, button:hover {
+        background-color: #004080;
+        box-shadow: 0 12px 25px rgba(0, 64, 128, 0.6);
+    }
+    .result {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 12px;
+        background-color: #f0f8ff;
+        color: #003366;
+        font-weight: 700;
+        font-size: 1.25rem;
+        text-align: center;
+        box-shadow: inset 0 0 10px #66a6ff;
+        user-select: none;
+    }
+    /* Responsive */
+    @media (max-width: 480px) {
+        body {
+            padding: 20px 10px;
+        }
+        .container {
+            padding: 20px 20px 30px 20px;
+        }
+        .nav-links a {
+            margin: 0 10px;
+            padding: 6px 10px;
+            font-size: 1rem;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Welcome to My Flask App</h1>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/contact">Contact</a>
+        <a href="/review">Fake Review Detector</a>
+    </nav>
+
+    <!-- Home page -->
+    {% if request.path == '/' %}
+        <p style="text-align:center; font-size:1.15rem; color:#333;">
+            This is the homepage of your app. Navigate using the links above.
+        </p>
+    {% endif %}
+
+    <!-- Contact page -->
+    {% if request.path == '/contact' %}
+    <h2>Contact Form</h2>
+    <form method="post" action="/contact">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required placeholder="Your full name" />
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required placeholder="Write your message here"></textarea>
+
+        <input type="submit" value="Submit" />
+    </form>
+    {% if thank_you_message %}
+        <div class="result">{{ thank_you_message }}</div>
+    {% endif %}
+    {% endif %}
+
+    <!-- Review page -->
+    {% if request.path == '/review' %}
+    <h2>Fake Review Detector</h2>
+    <form method="POST" action="/review">
+        <textarea name="review" rows="6" placeholder="Enter your review here..." required>{{ review_text|default('') }}</textarea>
+        <input type="submit" value="Check Review" />
+    </form>
+
+    {% if prediction %}
+        <div class="result">Result: {{ prediction }}</div>
+    {% endif %}
+    {% endif %}
+
+</div>
+</body>
+</html>
+
